@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}All Bookings{% endblock %}
+{% block content %}
+    <h2>All Bookings</h2>
+    <form method="GET" class="row g-2 mb-3">
+        <div class="col-md-6">
+            <input class="form-control" type="text" name="q" placeholder="Search by student name or booking ID" value="{{ q }}">
+        </div>
+        <div class="col-md-2">
+            <button class="btn btn-primary w-100" type="submit">Search</button>
+        </div>
+    </form>
+    <div class="table-responsive">
+        <table class="table table-bordered">
+            <tr>
+                <th>ID</th><th>Student</th><th>Examination</th><th>Date</th>
+                <th>Time</th><th>Booked on</th><th>Status</th><th>Marks</th><th>Actions</th>
+            </tr>
+            {% for b, slot, exam, student in rows %}
+            <tr>
+                <td>{{ b.booking_id }}</td>
+                <td>{{ student.name }}</td>
+                <td>{{ exam.name }}</td>
+                <td>{{ slot.date }}</td>
+                <td>{{ slot.start_time }} to {{ slot.end_time }}</td>
+                <td>{{ b.booking_date }}</td>
+                <td>{{ b.status }}</td>
+                <td>{{ b.marks if b.marks is not none else "-" }}</td>
+                <td>
+                    {% if b.status == "Booked" and b.marks is none %}
+                    <a class="btn btn-warning btn-sm" href="{{ url_for('reschedule_booking', booking_id=b.booking_id) }}">Reschedule</a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="9" class="text-center text-muted">No bookings found.</td></tr>
+            {% endfor %}
+        </table>
+    </div>
+    <a href="{{ url_for('admin_dashboard') }}">Back to dashboard</a>
+{% endblock %}
