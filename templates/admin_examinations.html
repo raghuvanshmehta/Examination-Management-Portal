@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Examinations{% endblock %}
+{% block content %}
+    <h2>Examinations</h2>
+    <form method="GET" class="row g-2 mb-3">
+    <div class="col-md-6">
+        <input class="form-control" type="text" name="q" placeholder="Search by name or ID" value="{{ q }}">
+    </div>
+    <div class="col-md-2">
+        <button class="btn btn-primary w-100" type="submit">Search</button>
+    </div>
+    </form>
+    <a class="btn btn-primary mb-3" href="{{ url_for('add_examination') }}">Add Examination</a>
+    <div class="table-responsive">
+        <table class="table table-bordered">
+            <tr>
+                <th>Name</th><th>Course</th><th>Type</th><th>Duration</th><th>Max Marks</th>
+                <th>Slot Creation</th><th>Booking</th><th>Status</th><th>Controls</th><th>Actions</th>
+            </tr>
+            {% for exam, course in exams %}
+            <tr>
+                <td>{{ exam.name }}</td>
+                <td>{{ course.code }}</td>
+                <td>{{ exam.type }}</td>
+                <td>{{ exam.duration }} min</td>
+                <td>{{ exam.max_marks }}</td>
+                <td>{{ exam.slot_creation_start }} to {{ exam.slot_creation_end }}</td>
+                <td>{{ exam.booking_start }} to {{ exam.booking_end }}</td>
+                <td>{{ exam.status }}</td>
+                <td>
+                    {% if exam.status == "draft" %}
+                        <form method="POST" action="{{ url_for('exam_action', examination_id=exam.examination_id, action='open_slots') }}" style="display:inline">
+                            <button class="btn btn-success btn-sm" type="submit">Open slot creation</button>
+                        </form>
+                    {% elif exam.status == "slot_creation" %}
+                        <form method="POST" action="{{ url_for('exam_action', examination_id=exam.examination_id, action='close_slots') }}" style="display:inline">
+                            <button class="btn btn-secondary btn-sm" type="submit">Close slot creation</button>
+                        </form>
+                        <form method="POST" action="{{ url_for('exam_action', examination_id=exam.examination_id, action='open_booking') }}" style="display:inline">
+                            <button class="btn btn-success btn-sm" type="submit">Open booking</button>
+                        </form>
+                    {% elif exam.status == "booking_open" %}
+                        <form method="POST" action="{{ url_for('exam_action', examination_id=exam.examination_id, action='close_booking') }}" style="display:inline">
+                            <button class="btn btn-secondary btn-sm" type="submit">Close booking</button>
+                        </form>
+                    {% elif exam.status == "closed" %}
+                        <form method="POST" action="{{ url_for('exam_action', examination_id=exam.examination_id, action='open_booking') }}" style="display:inline">
+                            <button class="btn btn-success btn-sm" type="submit">Reopen booking</button>
+                        </form>
+                        <form method="POST" action="{{ url_for('exam_action', examination_id=exam.examination_id, action='complete') }}" style="display:inline">
+                            <button class="btn btn-primary btn-sm" type="submit">Mark completed</button>
+                        </form>
+                    {% else %}
+                        Completed
+                    {% endif %}
+                </td>
+                <td>
+                    <a class="btn btn-info btn-sm" href="{{ url_for('exam_rubrics', examination_id=exam.examination_id) }}">Rubrics</a>
+                    <a class="btn btn-warning btn-sm" href="{{ url_for('edit_examination', examination_id=exam.examination_id) }}">Edit</a>
+                    <form method="POST" action="{{ url_for('delete_examination', examination_id=exam.examination_id) }}" style="display:inline">
+                        <button class="btn btn-danger btn-sm" type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    <a href="{{ url_for('admin_dashboard') }}">Back to dashboard</a>
+{% endblock %}
