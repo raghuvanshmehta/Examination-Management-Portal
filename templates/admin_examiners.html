@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Examiners{% endblock %}
+{% block content %}
+    <h2>Examiners</h2>
+    <table class="table table-bordered">
+        <tr>
+            <th>Name</th><th>Email</th><th>Department</th><th>Contact</th><th>Status</th><th>Action</th>
+        </tr>
+        {% for user, profile in examiners %}
+        <tr>
+            <td>{{ user.name }}</td>
+            <td>{{ user.email }}</td>
+            <td>{{ profile.department }}</td>
+            <td>{{ profile.contact }}</td>
+            <td>{{ profile.status }}</td>
+            <td>
+                {% if not user.is_approved or not user.is_active %}
+                    <form method="POST" action="{{ url_for('approve_examiner', user_id=user.user_id) }}">
+                        <button class="btn btn-success btn-sm" type="submit">Approve</button>
+                    </form>
+                {% else %}
+                    <form method="POST" action="{{ url_for('deactivate_examiner', user_id=user.user_id) }}">
+                        <button class="btn btn-danger btn-sm" type="submit">Deactivate</button>
+                    </form>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    <a href="{{ url_for('admin_dashboard') }}">Back to dashboard</a>
+{% endblock %}
