@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}All Slots{% endblock %}
+{% block content %}
+    <h2>All Examination Slots</h2>
+    <div class="table-responsive">
+        <table class="table table-bordered">
+            <tr>
+                <th>ID</th><th>Examination</th><th>Examiner</th><th>Date</th>
+                <th>Start</th><th>End</th><th>Seats</th><th>Status</th>
+            </tr>
+            {% for slot, exam, examiner in rows %}
+            <tr>
+                <td>{{ slot.slot_id }}</td>
+                <td>{{ exam.name }}</td>
+                <td>{{ examiner.name }}</td>
+                <td>{{ slot.date }}</td>
+                <td>{{ slot.start_time }}</td>
+                <td>{{ slot.end_time }}</td>
+                <td>{{ slot.available_seats }} / {{ slot.capacity }}</td>
+                <td>{{ slot.status }}</td>
+                <td>
+                    <a class="btn btn-warning btn-sm" href="{{ url_for('change_examiner', slot_id=slot.slot_id) }}">Change examiner</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="9" class="text-center text-muted">No slots yet.</td></tr>
+            {% endfor %}
+        </table>
+    </div>
+    <a href="{{ url_for('admin_dashboard') }}">Back to dashboard</a>
+{% endblock %}
