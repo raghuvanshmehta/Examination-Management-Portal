@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Students{% endblock %}
+{% block content %}
+    <h2>Students</h2>
+    <form method="GET" class="row g-2 mb-3">
+        <div class="col-md-6">
+            <input class="form-control" type="text" name="q" placeholder="Search by name or ID" value="{{ q }}">
+        </div>
+        <div class="col-md-2">
+            <button class="btn btn-primary w-100" type="submit">Search</button>
+        </div>
+    </form>
+    <div class="table-responsive">
+        <table class="table table-bordered">
+            <tr><th>ID</th><th>Name</th><th>Email</th><th>Active</th></tr>
+            {% for s in students %}
+            <tr>
+                <td>{{ s.user_id }}</td>
+                <td>{{ s.name }}</td>
+                <td>{{ s.email }}</td>
+                <td>{{ "Yes" if s.is_active else "No" }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="4" class="text-center text-muted">No students found.</td></tr>
+            {% endfor %}
+        </table>
+    </div>
+    <a href="{{ url_for('admin_dashboard') }}">Back to dashboard</a>
+{% endblock %}
