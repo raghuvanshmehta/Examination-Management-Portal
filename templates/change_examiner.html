@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Change Examiner{% endblock %}
+{% block content %}
+    <h2>Change examiner</h2>
+    <p>Examination: <b>{{ exam.name }}</b> | {{ slot.date }} | {{ slot.start_time }} to {{ slot.end_time }}</p>
+    <p>Current examiner: <b>{{ current.name }}</b></p>
+
+    {% if examiners %}
+        <form method="POST">
+            <select class="form-select mb-2" name="examiner_id" required>
+                {% for e in examiners %}
+                    <option value="{{ e.user_id }}">{{ e.name }} ({{ e.email }})</option>
+                {% endfor %}
+            </select>
+            <button class="btn btn-primary" type="submit">Change examiner</button>
+        </form>
+    {% else %}
+        <div class="alert alert-warning">There is no other approved, active examiner.</div>
+    {% endif %}
+
+    <a href="{{ url_for('admin_slots') }}">Back to slots</a>
+{% endblock %}
