@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Course{% endblock %}
+{% block content %}
+    <h2>{{ "Edit Course" if course else "Add Course" }}</h2>
+    <form method="POST">
+        <input class="form-control mb-2" type="text" name="code" placeholder="Course code"
+               value="{{ course.code if course else '' }}" required>
+        <input class="form-control mb-2" type="text" name="name" placeholder="Course name"
+               value="{{ course.name if course else '' }}" required>
+        <textarea class="form-control mb-2" name="description" placeholder="Description">{{ course.description if course and course.description else '' }}</textarea>
+        <select class="form-select mb-2" name="status">
+            <option value="active" {% if course and course.status == "active" %}selected{% endif %}>Active</option>
+            <option value="inactive" {% if course and course.status == "inactive" %}selected{% endif %}>Inactive</option>
+        </select>
+        <button class="btn btn-primary" type="submit">Save</button>
+    </form>
+    <a href="{{ url_for('admin_courses') }}">Back to courses</a>
+{% endblock %}
