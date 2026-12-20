@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Examination{% endblock %}
+{% block content %}
+    <h2>{{ "Edit Examination" if exam else "Add Examination" }}</h2>
+    <form method="POST">
+        <select class="form-select mb-2" name="course_id" required>
+            {% for c in courses %}
+                <option value="{{ c.course_id }}" {% if exam and exam.course_id == c.course_id %}selected{% endif %}>
+                    {{ c.code }} - {{ c.name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <input class="form-control mb-2" type="text" name="name" placeholder="Examination name"
+               value="{{ exam.name if exam else '' }}" required>
+
+        <select class="form-select mb-2" name="type" required>
+            {% for t in ["Viva", "Practical", "Project Demo", "Assessment"] %}
+                <option value="{{ t }}" {% if exam and exam.type == t %}selected{% endif %}>{{ t }}</option>
+            {% endfor %}
+        </select>
+
+        <input class="form-control mb-2" type="number" name="duration" placeholder="Duration (minutes)" min="1"
+               value="{{ exam.duration if exam else '' }}" required>
+        <input class="form-control mb-2" type="number" name="max_marks" placeholder="Maximum marks" min="1"
+               value="{{ exam.max_marks if exam else '' }}" required>
+
+        <label>Slot creation start</label>
+        <input class="form-control mb-2" type="date" name="slot_creation_start"
+               value="{{ exam.slot_creation_start if exam else '' }}" required>
+        <label>Slot creation end</label>
+        <input class="form-control mb-2" type="date" name="slot_creation_end"
+               value="{{ exam.slot_creation_end if exam else '' }}" required>
+        <label>Booking start</label>
+        <input class="form-control mb-2" type="date" name="booking_start"
+               value="{{ exam.booking_start if exam else '' }}" required>
+        <label>Booking end</label>
+        <input class="form-control mb-2" type="date" name="booking_end"
+               value="{{ exam.booking_end if exam else '' }}" required>
+
+        {% if exam %}
+        <label>Status</label>
+        <select class="form-select mb-2" name="status">
+            {% for s in ["draft", "slot_creation", "booking_open", "closed", "completed"] %}
+                <option value="{{ s }}" {% if exam.status == s %}selected{% endif %}>{{ s }}</option>
+            {% endfor %}
+        </select>
+        {% endif %}
+
+        <button class="btn btn-primary" type="submit">Save</button>
+    </form>
+    <a href="{{ url_for('admin_examinations') }}">Back to examinations</a>
+{% endblock %}
