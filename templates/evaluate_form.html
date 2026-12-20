@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Evaluate{% endblock %}
+{% block content %}
+    <h2>Evaluate: {{ student.name }}</h2>
+    <p>{{ exam.name }} | {{ slot.date }} | {{ slot.start_time }} to {{ slot.end_time }}
+       | Maximum marks: <b>{{ exam.max_marks }}</b></p>
+    {% if booking.marks is not none %}
+        <div class="alert alert-info">Current total: {{ booking.marks }}. Saving again will replace it.</div>
+    {% endif %}
+
+    <form method="POST">
+        {% for r in rubrics %}
+            <label>{{ r.criterion }} (max {{ r.max_marks }})</label>
+            <input class="form-control mb-2" type="number" name="marks_{{ r.rubric_id }}"
+                   min="0" max="{{ r.max_marks }}" required>
+        {% endfor %}
+        <label>Remarks</label>
+        <textarea class="form-control mb-2" name="remarks" placeholder="Feedback for the student">{{ booking.remarks if booking.remarks else '' }}</textarea>
+        <button class="btn btn-primary" type="submit">Save evaluation</button>
+    </form>
+
+    <a href="{{ url_for('slot_students', slot_id=slot.slot_id) }}">Back to students</a>
+{% endblock %}
