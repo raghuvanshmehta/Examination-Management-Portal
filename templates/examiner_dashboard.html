@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Examiner Dashboard{% endblock %}
+{% block content %}
+    <h2>Examiner Dashboard</h2>
+    <div class="row mb-4">
+        {% for label, value in counts.items() %}
+            <div class="col-md-3 mb-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h3>{{ value }}</h3>
+                        <p class="text-muted text-capitalize">{{ label }}</p>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <h4>Open for slot creation</h4>
+    {% if open_exams %}
+        <ul class="list-group mb-4">
+            {% for e in open_exams %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    {{ e.name }} ({{ e.type }}) | slots until {{ e.slot_creation_end }}
+                    <a class="btn btn-primary btn-sm" href="{{ url_for('add_slot', examination_id=e.examination_id) }}">Add slot</a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="text-muted">No examination is open for slot creation right now.</p>
+    {% endif %}
+
+    <h4>My examinations</h4>
+    {% if assigned %}
+        <ul class="list-group mb-4">
+            {% for e in assigned %}
+                <li class="list-group-item">{{ e.name }} ({{ e.type }}) | status: {{ e.status }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="text-muted">You have no slots yet.</p>
+    {% endif %}
+
+    <a class="btn btn-primary" href="{{ url_for('examiner_slots') }}">My Slots</a>
+{% endblock %}
