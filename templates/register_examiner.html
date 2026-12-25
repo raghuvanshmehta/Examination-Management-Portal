@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Examiner Registration{% endblock %}
+
+{% block content %}
+    <h2>Examiner Registration</h2>
+
+    <form method="POST">
+        <input class="form-control mb-2" type="text" name="name" placeholder="Name" required>
+        <input class="form-control mb-2" type="email" name="email" placeholder="Email" required>
+        <input class="form-control mb-2" type="password" name="password" placeholder="Password" required>
+        <input class="form-control mb-2" type="text" name="department" placeholder="Department" required>
+        <input class="form-control mb-2" type="text" name="contact" placeholder="Contact number" required>
+        <button class="btn btn-primary" type="submit">Register as Examiner</button>
+    </form>
+
+    <a href="/login">Already registered? Login</a>
+{% endblock %}
