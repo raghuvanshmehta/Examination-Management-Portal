@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Reschedule{% endblock %}
+{% block content %}
+    <h2>Reschedule booking</h2>
+    <p>Student: <b>{{ student.name }}</b> | Examination: <b>{{ exam.name }}</b></p>
+    <p>Current slot: {{ old_slot.date }} | {{ old_slot.start_time }} to {{ old_slot.end_time }}</p>
+
+    {% if options %}
+        <form method="POST">
+            <select class="form-select mb-2" name="new_slot_id" required>
+                {% for s in options %}
+                    <option value="{{ s.slot_id }}">
+                        {{ s.date }} | {{ s.start_time }} to {{ s.end_time }} | {{ s.available_seats }} seats left
+                    </option>
+                {% endfor %}
+            </select>
+            <button class="btn btn-primary" type="submit">Move booking</button>
+        </form>
+    {% else %}
+        <div class="alert alert-warning">There is no other available slot for this examination.</div>
+    {% endif %}
+
+    <a href="{{ url_for('admin_bookings') }}">Back to bookings</a>
+{% endblock %}
