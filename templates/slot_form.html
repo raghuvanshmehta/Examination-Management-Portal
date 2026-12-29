@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Slot{% endblock %}
+{% block content %}
+    <h2>{{ "Edit Slot" if slot else "Add Slot" }}: {{ exam.name }}</h2>
+    <form method="POST">
+        <label>Date</label>
+        <input class="form-control mb-2" type="date" name="date" value="{{ slot.date if slot else '' }}" required>
+        <label>Start time</label>
+        <input class="form-control mb-2" type="time" name="start_time" value="{{ slot.start_time.strftime('%H:%M') if slot else '' }}" required>
+        <label>End time</label>
+        <input class="form-control mb-2" type="time" name="end_time" value="{{ slot.end_time.strftime('%H:%M') if slot else '' }}" required>
+        <label>Maximum students</label>
+        <input class="form-control mb-2" type="number" name="capacity" min="1" value="{{ slot.capacity if slot else '' }}" required>
+        <button class="btn btn-primary" type="submit">Save</button>
+    </form>
+    <a href="{{ url_for('examiner_dashboard') }}">Back to dashboard</a>
+{% endblock %}
