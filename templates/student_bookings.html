@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}My Bookings{% endblock %}
+{% block content %}
+    <h2>My Bookings</h2>
+    <div class="table-responsive">
+        <table class="table table-bordered">
+            <tr>
+                <th>Examination</th><th>Date</th><th>Start</th><th>End</th>
+                <th>Booked on</th><th>Status</th><th>Action</th>
+            </tr>
+            {% for b, s, e in rows %}
+            <tr>
+                <td>{{ e.name }}</td>
+                <td>{{ s.date }}</td>
+                <td>{{ s.start_time }}</td>
+                <td>{{ s.end_time }}</td>
+                <td>{{ b.booking_date }}</td>
+                <td>{{ b.status }}</td>
+                <td>
+                    {% if b.booking_id in cancellable %}
+                        <form method="POST" action="{{ url_for('cancel_booking', booking_id=b.booking_id) }}" style="display:inline">
+                            <button class="btn btn-danger btn-sm" type="submit">Cancel</button>
+                        </form>
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="7" class="text-center text-muted">No bookings yet.</td></tr>
+            {% endfor %}
+        </table>
+    </div>
+    <a href="{{ url_for('student_dashboard') }}">Back to dashboard</a>
+    <a class="btn btn-primary" href="{{ url_for('student_examinations') }}">All Examinations</a>
+    <a class="btn btn-primary" href="{{ url_for('student_bookings') }}">My Bookings</a>
+{% endblock %}
