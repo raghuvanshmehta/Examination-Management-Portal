@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Student Dashboard{% endblock %}
+{% block content %}
+    <h2>Student Dashboard</h2>
+    <div class="row mb-4">
+        {% for label, value in counts.items() %}
+            <div class="col-md-3 mb-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h3>{{ value }}</h3>
+                        <p class="text-muted text-capitalize">{{ label }}</p>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <h4>Available to book</h4>
+    {% if available %}
+        <ul class="list-group mb-4">
+            {% for e in available %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    {{ e.name }} ({{ e.type }}) | booking until {{ e.booking_end }}
+                    <a class="btn btn-primary btn-sm" href="{{ url_for('student_exam_slots', examination_id=e.examination_id) }}">View slots</a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="text-muted">No examination is open for booking right now.</p>
+    {% endif %}
+
+    <h4>Upcoming examinations</h4>
+    {% if upcoming %}
+        <div class="table-responsive">
+            <table class="table table-bordered mb-4">
+                <tr><th>Examination</th><th>Date</th><th>Start</th><th>End</th></tr>
+                {% for b, s, e in upcoming %}
+                <tr>
+                    <td>{{ e.name }}</td>
+                    <td>{{ s.date }}</td>
+                    <td>{{ s.start_time }}</td>
+                    <td>{{ s.end_time }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+    {% else %}
+        <p class="text-muted">You have no upcoming examinations.</p>
+    {% endif %}
+
+    <h4>Results</h4>
+    {% if results %}
+        <div class="table-responsive">
+            <table class="table table-bordered mb-4">
+                <tr><th>Examination</th><th>Marks</th><th>Remarks</th></tr>
+                {% for b, s, e in results %}
+                <tr>
+                    <td>{{ e.name }}</td>
+                    <td>{{ b.marks }} / {{ e.max_marks }}</td>
+                    <td>{{ b.remarks if b.remarks else "" }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+    {% else %}
+        <p class="text-muted">No results published yet.</p>
+    {% endif %}
+
+    <a class="btn btn-primary" href="{{ url_for('student_examinations') }}">All Examinations</a>
+    <a class="btn btn-primary" href="{{ url_for('student_bookings') }}">My Bookings</a>
+{% endblock %}
